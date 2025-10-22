@@ -1,8 +1,8 @@
 // إعداد بسيط: ضع USE_PROXY = true إذا استخدمت خادم Node (موصى به).
-// إذا أردت الاستدعاء المباشر من المتصفح فعَيِّن USE_PROXY = false و ضع API_KEY.
-// ملاحظة: لا تضع مفتاح حقيقي في مستودع عام.
-const USE_PROXY = true; // true => fetch('/api/...'), false => استدعاء مباشر إلى OpenWeatherMap
-const API_KEY = "REPLACE_WITH_YOUR_OPENWEATHER_API_KEY_IF_NOT_USING_PROXY";
+// إذا أردت الاستدعاء المباشر من المتصفح فعيّن USE_PROXY = false و ضع API_KEY.
+// ملاحظة: وضع المفتاح مباشرة في هذا الملف يعرضه للمستخدمين — لا ترفع هذا إلى مستودع عام إذا لم تكن تريد كشف المفتاح.
+const USE_PROXY = false; // true => fetch('/api/...'), false => استدعاء مباشر إلى OpenWeatherMap
+const API_KEY = "cbf0bf8b9762d0c25b600d9ee832174d"; // تم وضع مفتاحك هنا (مباشر من المتصفح)
 
 const el = id => document.getElementById(id);
 const searchBtn = el('searchBtn');
@@ -127,7 +127,7 @@ function renderForecast(data){
   forecastSection.classList.remove('hidden');
   const grid = el('forecastGrid');
   grid.innerHTML = '';
-  // OpenWeatherMap forecast gives بيانات كل 3 ساعات. نأخذ ملخّص لكل يوم (نقطة منتصف اليوم إن وُجد)
+  // OpenWeatherMap forecast يعطي بيانات كل 3 ساعات. نأخذ ملخّص لكل يوم (نقطة منتصف اليوم إن وُجد)
   const daily = aggregateDaily(data);
   daily.forEach(day => {
     const it = document.createElement('div');
