@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>موقع الطقس - مثال</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body dir="rtl" class="rtl">
+  <header class="header">
+    <h1>الطقس الآن</h1>
+    <div class="controls">
+      <input id="cityInput" type="search" placeholder="ابحث عن مدينة (مثال: Cairo)" />
+      <button id="searchBtn">بحث</button>
+      <button id="locBtn" title="استخدام موقعي">موقعي</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="current" class="card hidden">
+      <h2 id="cityName"></h2>
+      <div class="current-row">
+        <img id="weatherIcon" src="" alt="" />
+        <div>
+          <div id="temp" class="temp"></div>
+          <div id="desc" class="desc"></div>
+          <div id="details" class="details"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="forecast" class="forecast hidden">
+      <h3>توقّع الأيام القادمة</h3>
+      <div id="forecastGrid" class="forecast-grid"></div>
+    </section>
+
+    <div id="error" class="error hidden"></div>
+  </main>
+
+  <footer class="footer">
+    <small>مصدر البيانات: OpenWeatherMap · مثال تعليمي</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
